@@ -8,6 +8,7 @@ import Team from "/components/Team";
 
 function Page() {
   const router = useRouter();
+
   // useEffect(() => {
   //     const trackVisit = async () => {
   //       try {
@@ -20,35 +21,40 @@ function Page() {
   //         console.error("Tracking error:", error);
   //       }
   //     };
-  
-  
   //     trackVisit();
-      
-  //   }, []);
+  // }, []);
 
   return (
-    <section className="home flex flex-col gap-4 rounded-[20px] border m-0 bg-[#ffffe0] min-h-screen p-8">
-      <div onClick={() => router.push("/donate")}>
-        <Button className="bg-[#9b242d] text-white rounded-full w-full h-[60px] text-3xl hover:bg-[#9b242d] p-8 mb-8 max-[380px]:text-xl">
-          🤍 Donate Now!
+    <div className="flex flex-col w-full bg-white min-h-screen pt-12 pb-24 font-sans">
+      
+      {/* 1. DONATE BANNER */}
+      <div className="w-full px-6 max-w-4xl mx-auto mb-16 cursor-pointer" onClick={() => router.push("/donate")}>
+        <Button className="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xl md:text-2xl font-bold py-8 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 border border-emerald-500">
+          ❤️ Donate Now!
         </Button>
       </div>
 
-      <h1 className="text-center mt-8 text-4xl font-bold text-[#9b242d] max-[380px]:text-xl">
-        ALUMNI-TEAM
-      </h1>
-
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8 max-[380px]:ml-[-20px]">
-        {alumni.map((item) => (
-          <Team key={item.name} item={item} />
-        ))}
+      {/* 2. PAGE HEADER */}
+      <div className="text-center mb-16 px-6">
+        <span className="inline-block px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4 border border-emerald-100">
+          Our Proud Network
+        </span>
+        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+          Alumni Team
+        </h1>
+        <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
       </div>
-     
 
+      {/* 3. ALUMNI GRID (Fully Responsive) */}
+      <div className="max-w-[1400px] mx-auto w-full px-6 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {alumni.map((item) => (
+            <Team key={item.name} item={item} />
+          ))}
+        </div>
+      </div>
 
-     
-
-    </section>
+    </div>
   );
 }
 

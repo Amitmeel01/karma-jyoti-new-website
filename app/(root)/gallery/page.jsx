@@ -5,53 +5,57 @@ import { gallery } from "/sections";
 import Card from "/components/Card";
 import { useRouter } from "next/navigation";
 
-
 function Page() {
-  const router=useRouter();
+  const router = useRouter();
+
   useEffect(() => {
-      const trackVisit = async () => {
-        try {
-          await fetch("/api/track", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ page: "Gallery" }),
-          });
-        } catch (error) {
-          console.error("Tracking error:", error);
-        }
-      };
-  
-  
-      trackVisit();
-      
-    }, []);
+    const trackVisit = async () => {
+      try {
+        await fetch("/api/track", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ page: "Gallery" }),
+        });
+      } catch (error) {
+        console.error("Tracking error:", error);
+      }
+    };
+
+    trackVisit();
+  }, []);
+
   return (
-    <>
-      <section className="home flex flex-col gap-4 rounded-[20px] border m-0 bg-[#ffffe0] min-h-screen">
-        <div onClick={()=>router.push('/donate')}>
-          <Button className="bg-[#9b242d] text-white rounded-full w-full h-[60px] text-3xl hover:bg-[#9b242d] p-8 mb-8 max-[380px]:text-xl">
-            🤍 Donate Now!
-          </Button>
-        </div>
+    <div className="flex flex-col w-full bg-white min-h-screen pt-12 pb-24 font-sans">
+      
+      {/* 1. DONATE BANNER (Emerald Theme) */}
+      <div className="w-full px-6 max-w-4xl mx-auto mb-16 cursor-pointer" onClick={() => router.push('/donate')}>
+        <Button className="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xl md:text-2xl font-bold py-8 rounded-2xl shadow-lg transition-transform hover:-translate-y-1 border border-emerald-500">
+          ❤️ Donate Now!
+        </Button>
+      </div>
 
-        <h1 className="text-center mt-8 text-3xl font-bold text-[#9b242d] sm:hidden max-sm:hidden lg:block md:block">
-          OUR PHOTO GALLERY - KARMAJYOTI
+      {/* 2. PAGE HEADER (Navy & Emerald Theme) */}
+      <div className="text-center mb-16 px-6">
+        <span className="inline-block px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-widest rounded-full mb-4 border border-emerald-100">
+          Memories & Milestones
+        </span>
+        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+          Our Photo Gallery <span className="hidden md:inline text-emerald-600">- Karma Jyoti</span>
         </h1>
+        <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+      </div>
 
-        <h1 className="hidden text-center mt-8 text-2xl font-bold text-[#9b242d] sm:block max-sm:block md:hidden max-[380px]:text-xl">
-          OUR PHOTO GALLERY
-        </h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-16 p-4 max-sm:w-[400px] max-sm:ml-[-60px] max-[380px]:w-[300px] max-[380px]:ml-[-30px]">
+      {/* 3. GALLERY GRID (Cleaned up mobile responsiveness) */}
+      {/* Removed the broken negative margins and hardcoded widths. It now naturally fits any screen. */}
+      <div className="max-w-[1400px] mx-auto w-full px-6 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {gallery.map((item) => (
             <Card key={item.route} item={item} />
           ))}
         </div>
-        
-      </section>
-     
-    </>
-    
+      </div>
+      
+    </div>
   );
 }
 

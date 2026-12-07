@@ -15,7 +15,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from "/components/ui/dialog"; // Adjust the path as necessary
+} from "/components/ui/dialog";
 
 function Layout({ children }) {
   const [user, setUser] = useState({
@@ -28,22 +28,15 @@ function Layout({ children }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Check if mobile number is exactly 10 digits if it's provided
     if (user.mobile && user.mobile.length !== 10) {
       toast.error("Mobile number must be exactly 10 digits");
       return;
     }
-
     try {
-      console.log("Submitting form with data:", user); // Debugging log
       const response = await axios.post("/api", user, {
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         withCredentials: true,
       });
-
       if (response.status === 200) {
         toast.success("Email sent successfully");
         setOpen(false);
@@ -53,136 +46,69 @@ function Layout({ children }) {
     } catch (err) {
       toast.error("Error sending email");
     }
-
-    setUser({
-      name: "",
-      mobile: "",
-      subject: "",
-      message: "",
-    });
+    setUser({ name: "", mobile: "", subject: "", message: "" });
   };
 
   return (
-    <main className="root overflow-scroll">
-      <Sidebar />
+    /* Added overrides (!flex !flex-col) while keeping the original "root" class */
+    <main className="root overflow-scroll !flex !flex-col !h-screen !w-full !p-0">
+      
+      {/* Top Navbar for Desktop */}
+      <div className="hidden lg:block w-full sticky top-0 z-50">
+        <Sidebar />
+      </div>
 
-    
-
-      <div className="block lg:hidden">
+      {/* Top Navbar for Mobile */}
+      <div className="block lg:hidden sticky top-0 z-50 w-full">
         <MobileNav />
       </div>
 
-      <div className="root-container">
-        <div className="wrapper">{children}</div>
+      {/* Added overrides (!ml-0) to cancel out any side-panel margins */}
+      <div className="root-container !ml-0 !mt-0 !w-full !max-w-full !flex-1 !flex !flex-col !p-0">
+        
+        {/* Main Content Area */}
+        <div className="wrapper !max-w-[1400px] !mx-auto !w-full !p-4 sm:!p-8 !flex-grow">
+          {children}
+        </div>
 
-        {/* footer */}
-        <div className="block lg:hidden w-screen overflow-x-hidden mb-[-35px] mt-16">
+        {/* Global Footer - Fixed so it shows on Desktop too! */}
+        <div className="w-full mt-auto">
           <Footer />
         </div>
+
       </div>
 
       {/* Fixed Chat Icon and Dialog */}
-      <Dialog open={open} onOpenChange={setOpen} className=" max-sm:w-[200px]">
+      <Dialog open={open} onOpenChange={setOpen} className="max-sm:w-[200px]">
         <DialogTrigger asChild>
-          <div className="fixed bottom-10 right-12 cursor-pointer  rounded-full p-2">
-            <Image
-              src="/icons/messenger.png"
-              width={50}
-              height={40}
-              alt="Chat Icon"
-            />
+          <div className="fixed bottom-10 right-12 cursor-pointer rounded-full p-2 bg-white shadow-xl hover:scale-110 transition-transform">
+            <Image src="/icons/messenger.png" width={50} height={40} alt="Chat Icon" />
           </div>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-[#9b242d] text-3xl">
-              Contact Us
-            </DialogTitle>
-            <DialogDescription>
-              For any inquiries, please fill out and Send this form
-            </DialogDescription>
+            <DialogTitle className="text-[#9b242d] text-3xl">Contact Us</DialogTitle>
+            <DialogDescription>For any inquiries, please fill out and Send this form</DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Name*
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                placeholder="Ex:- Amit"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                value={user.name}
-                onChange={(e) => setUser({ ...user, name: e.target.value })}
-              />
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name*</label>
+              <input type="text" id="name" name="name" required placeholder="Ex:- Amit" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value={user.name} onChange={(e) => setUser({ ...user, name: e.target.value })} />
             </div>
             <div>
-              <label
-                htmlFor="mobile"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Mobile Number (optional)
-              </label>
-              <input
-                type="tel"
-                id="mobile"
-                name="mobile"
-                pattern="\d{10}"
-                placeholder="Ex:- 1234567890"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                value={user.mobile}
-                onChange={(e) => setUser({ ...user, mobile: e.target.value })}
-              />
+              <label htmlFor="mobile" className="block text-sm font-medium text-gray-700">Mobile Number (optional)</label>
+              <input type="tel" id="mobile" name="mobile" pattern="\d{10}" placeholder="Ex:- 1234567890" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value={user.mobile} onChange={(e) => setUser({ ...user, mobile: e.target.value })} />
             </div>
             <div>
-              <label
-                htmlFor="subject"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Subject*
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                required
-                placeholder="Ex:- For Notes"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                value={user.subject}
-                onChange={(e) => setUser({ ...user, subject: e.target.value })}
-              />
+              <label htmlFor="subject" className="block text-sm font-medium text-gray-700">Subject*</label>
+              <input type="text" id="subject" name="subject" required placeholder="Ex:- For Notes" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" value={user.subject} onChange={(e) => setUser({ ...user, subject: e.target.value })} />
             </div>
             <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Message*
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                required
-
-                placeholder="Ex:- Write Your Message"
-                className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm resize-none"
-                value={user.message}
-                onChange={(e) => setUser({ ...user, message: e.target.value })}
-              />
+              <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message*</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Ex:- Write Your Message" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm resize-none" value={user.message} onChange={(e) => setUser({ ...user, message: e.target.value })} />
             </div>
             <div className="flex justify-center">
-              <button
-                type="submit"
-                className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#9b242d] hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-              >
-                Send
-              </button>
+              <button type="submit" className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#9b242d] hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Send</button>
             </div>
           </form>
           <DialogClose />

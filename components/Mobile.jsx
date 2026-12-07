@@ -42,7 +42,7 @@ function MobileNav() {
   }, []);
 
   return (
-    <header className="header flex justify-between p-4 bg-[#9b242d] gap-0">
+    <header className="header flex justify-between p-4 bg-slate-900 gap-0">
       <Link href="/" className="flex items-center gap-2 md:py-2 ">
         <Image
           src="/images/logo.jpg"
