@@ -34,7 +34,7 @@ function Home() {
             Educate a Child. <span className="text-emerald-600">Empower a Nation.</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl">
-            Today's young readers are tomorrow's leaders. Join us in uplifting society through quality education, healthcare, and social care.
+            Today&apos;s young readers are tomorrow&apos;s leaders. Join us in uplifting society through quality education, healthcare, and social care.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button

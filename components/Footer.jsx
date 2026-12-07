@@ -16,7 +16,7 @@ function Footer() {
             <h2 className="text-2xl font-bold text-white tracking-wider">KARMAJYOTI</h2>
           </div>
           <p className="text-sm leading-relaxed font-light">
-            "Karma Jyoti is an NGO founded and managed by Students and Scholars of Indian Institute of Technology (ISM), Dhanbad. We focus on spreading awareness, education and smile to the society 😊"
+            &quot;Karma Jyoti is an NGO founded and managed by Students and Scholars of Indian Institute of Technology (ISM), Dhanbad. We focus on spreading awareness, education and smile to the society 😊&quot;
           </p>
           <div className="mt-2">
             <h3 className="text-white font-semibold mb-2">Address</h3>
