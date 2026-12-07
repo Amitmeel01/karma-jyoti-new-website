@@ -1,118 +1,173 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "/components/ui/button";
-import Mail from "/components/Mail";
 import { useRouter } from "next/navigation";
 
 function Home() {
   const router = useRouter();
-  const [showNotification, setShowNotification] = useState(true);
 
   return (
-    <section className="home h-auto flex flex-col gap-4 rounded-[20px] border m-0 bg-[#ffffe0] px-4 sm:px-8 pb-16">
-
+    <div className="flex flex-col w-full bg-white pb-20 font-sans">
       
-
-      {/* 🎥 Karma Jyoti Video Section */}
-      <div className="bg-white rounded-lg shadow-md p-4 mt-4">
-        <h2 className="text-xl sm:text-2xl font-semibold text-center mb-2 text-blue-700">
-        </h2>
-        <p className="text-center text-sm sm:text-base text-gray-700 mb-3">
-        </p>
-        <div
-          className="relative cursor-pointer group w-full"
-          onClick={() =>
-            window.open("https://www.youtube.com/watch?v=C-b6Kod7VMM", "_blank")
-          }
-        >
+      {/* 1. FULL-WIDTH BANNER IMAGE (Uncropped & Pure White Background) */}
+      <section className="w-full pt-8 px-4 md:px-8 bg-white">
+        <div className="max-w-[1400px] mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200">
           <Image
-            src="/images/karmaJyotiYouTubeVideo.png"
-            alt="Karma Jyoti YouTube Thumbnail"
-            width={1280}
-            height={720}
-            className="rounded-md w-full h-auto object-cover"
+            src="/images/jumbotron_1200.jpg"
+            width={1200}
+            height={600}
+            alt="Karma Jyoti Banner"
+            className="w-full h-auto object-contain"
+            priority
           />
-          <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-50 transition">
-            <button className="bg-red-600 text-white px-5 py-2 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-semibold shadow-md hover:bg-red-700">
-              ▶ Watch on YouTube
-            </button>
+        </div>
+      </section>
+
+      {/* 2. TEXT & CALL TO ACTION */}
+      <section className="bg-white w-full pt-12 pb-20 px-6 text-center">
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
+          <span className="inline-block px-4 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-widest rounded-full mb-6 border border-emerald-100">
+            IIT (ISM) Dhanbad Initiative
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
+            Educate a Child. <span className="text-emerald-600">Empower a Nation.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl">
+            Today&apos;s young readers are tomorrow&apos;s leaders. Join us in uplifting society through quality education, healthcare, and social care.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button
+              onClick={() => router.push("/donate")}
+              className="bg-emerald-600 hover:bg-emerald-500 text-white text-base md:text-lg font-bold px-10 py-6 rounded-full shadow-lg transition-transform hover:-translate-y-1"
+            >
+              Make an Impact
+            </Button>
+            <Button
+              onClick={() => window.open("https://www.youtube.com/watch?v=C-b6Kod7VMM", "_blank")}
+              className="bg-white hover:bg-slate-50 text-slate-900 text-base md:text-lg font-bold px-10 py-6 rounded-full border border-slate-300 transition-all shadow-sm"
+            >
+              Watch Video
+            </Button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Donate Button */}
-      <Button
-        onClick={() => router.push("/donate")}
-        className="bg-[#9b242d] text-white rounded-full w-full h-[60px] text-3xl hover:bg-[#9b242d] p-8 my-8 max-[380px]:text-xl"
-      >
-        🤍 Donate Now!
-      </Button>
+      {/* 3. ABOUT US SECTION */}
+      <section className="bg-white py-20 px-6 w-full text-center border-t border-slate-100">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">About Karma Jyoti</h2>
+          <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full mb-8"></div>
+          <p className="text-lg text-slate-600 leading-relaxed">
+            Karma Jyoti is a non-profit voluntary organization run by scholars and students of IIT (ISM) Dhanbad. 
+            We are dedicated to equipping underprivileged children with the education, life skills, and character 
+            they need to build empowered lives, while spreading smiles across society.
+          </p>
+        </div>
+      </section>
 
-      {/* Main Image */}
-      <div className="relative w-full mt-8">
-        <Image
-          src="/images/jumbotron_1200.jpg"
-          width={1200}
-          height={800}
-          alt="image"
-          className="shadow-xl shadow-[#9b242d] rounded-lg"
-        />
-      </div>
-
-      {/* Grid: Updates | Events | Map */}
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8 mt-16">
-        {/* Updates */}
-        <div
-          className="relative cursor-pointer border rounded-lg overflow-hidden"
-          onClick={() => router.push("/news")}
-        >
-          <Image
-            src="/images/update.jpg"
-            width={500}
-            height={300}
-            alt="image"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 text-white text-center p-2">
-            <h1 className="text-2xl">UPDATES</h1>
+      {/* 4. MISSION & VISION */}
+      <section className="bg-white py-10 px-6 w-full">
+        <div className="max-w-[1400px] mx-auto grid md:grid-cols-2 gap-8">
+          <div className="bg-white p-10 md:p-12 rounded-2xl shadow-md border border-slate-100 hover:shadow-lg transition-shadow">
+            <div className="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mb-6 text-2xl">🎯</div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-4">Our Mission</h3>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">
+              To create a world where everyone has equal opportunities to realize their full potential, 
+              regardless of background or circumstances. A society where no one is left behind and every individual can thrive.
+            </p>
+          </div>
+          
+          <div className="bg-white p-10 md:p-12 rounded-2xl shadow-md border border-slate-100 hover:shadow-lg transition-shadow">
+            <div className="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mb-6 text-2xl">🔥</div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-4">Our Vision</h3>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">
+              Upliftment of underprivileged communities by ensuring direct access to education, healthcare, and basic necessities, 
+              striving toward a future where our support is no longer needed.
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* Events */}
-        <div
-          className="relative border rounded-lg cursor-pointer overflow-hidden"
-          onClick={() => router.push("/gallery")}
-        >
-          <Image
-            src="/images/events.jpg"
-            width={700}
-            height={400}
-            alt="events"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 text-white text-center p-2">
-            <h1 className="text-2xl">EVENTS</h1>
+      {/* 5. CORE INITIATIVES */}
+      <section className="bg-white py-20 px-6 w-full border-t border-slate-100 mt-10">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Our Core Initiatives</h2>
+            <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="p-8 rounded-2xl bg-white shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+              <div className="w-20 h-20 bg-white shadow-sm border border-slate-200 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">📚</div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Free Education</h3>
+              <p className="text-slate-600 leading-relaxed">Providing high-quality evening tuitions and learning resources to students from surrounding communities.</p>
+            </div>
+            
+            <div className="p-8 rounded-2xl bg-white shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+              <div className="w-20 h-20 bg-white shadow-sm border border-slate-200 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🏥</div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Healthcare</h3>
+              <p className="text-slate-600 leading-relaxed">Organizing health checkup camps, distributing basic medicines, and promoting sanitation awareness.</p>
+            </div>
+            
+            <div className="p-8 rounded-2xl bg-white shadow-md border border-slate-100 hover:shadow-xl transition-all duration-300">
+              <div className="w-20 h-20 bg-white shadow-sm border border-slate-200 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🌱</div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Social Awareness</h3>
+              <p className="text-slate-600 leading-relaxed">Conducting community engagement, environmental campaigns, and recreational sessions for kids.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Map */}
-        <div className="relative border rounded-lg overflow-hidden">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.0335359100195!2d86.43483247479406!3d23.817406486201627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f6bdc6d2ec5bd5%3A0x2bfd2c67332b57cb!2sKarma%20Jyoti!5e0!3m2!1sen!2sin!4v1722084823868!5m2!1sen!2sin"
-            width="100%"
-            height="100%"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-[300px]"
-          />
-          <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 text-white text-center p-2">
-            <h1 className="text-2xl">MAP</h1>
+      {/* 6. LATEST UPDATES & EVENTS */}
+      <section className="bg-slate-900 py-24 px-6 w-full mt-10 rounded-t-[3rem]">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6">Happenings at Karma Jyoti</h2>
+            <div className="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div
+              className="group relative h-[360px] md:h-[450px] rounded-3xl overflow-hidden cursor-pointer shadow-xl"
+              onClick={() => router.push("/news")}
+            >
+              <Image 
+                src="/images/update.jpg" 
+                fill 
+                alt="Updates" 
+                className="object-cover transition-transform duration-700 group-hover:scale-105" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 w-full p-8 md:p-10 text-white">
+                <span className="inline-block px-3 py-1 bg-emerald-600 text-xs font-bold uppercase tracking-wider rounded-full mb-3">News</span>
+                <h3 className="text-3xl font-bold mb-2">Recent Updates</h3>
+                <p className="text-slate-300">Stay informed with our latest announcements.</p>
+              </div>
+            </div>
+
+            <div
+              className="group relative h-[360px] md:h-[450px] rounded-3xl overflow-hidden cursor-pointer shadow-xl"
+              onClick={() => router.push("/gallery")}
+            >
+              <Image 
+                src="/images/events.jpg" 
+                fill 
+                alt="Events" 
+                className="object-cover transition-transform duration-700 group-hover:scale-105" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 w-full p-8 md:p-10 text-white">
+                <span className="inline-block px-3 py-1 bg-emerald-600 text-xs font-bold uppercase tracking-wider rounded-full mb-3">Gallery</span>
+                <h3 className="text-3xl font-bold mb-2">Our Events</h3>
+                <p className="text-slate-300">Explore our photo gallery and past initiatives.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+    </div>
   );
 }
 
