@@ -42,14 +42,14 @@ function MobileNav() {
   }, []);
 
   return (
-    <header className="header flex justify-between p-4 bg-slate-900 gap-0">
+    <header className="header flex justify-between px-4 py-2 bg-slate-900 gap-0">
       <Link href="/" className="flex items-center gap-2 md:py-2 ">
         <Image
           src="/images/logo.jpg"
           alt="logo"
-          width={70}
+          width={40}
           height={40}
-          className="rounded-full"
+          className="h-10 w-10 rounded-full object-cover"
         />
       </Link>
 
@@ -63,7 +63,7 @@ function MobileNav() {
               height={28}
             />
           </SheetTrigger>
-          <SheetContent className="sheet-content sm:w-64 bg-[#9b242d] border-none ">
+          <SheetContent className="sheet-content sm:w-64 bg-slate-900 border-none ">
             <ul className="header-nav_elements mt-16 space-y-12 ">
               {navLinks.map((item, index) => {
                 const isActive = item.route === pathName;
