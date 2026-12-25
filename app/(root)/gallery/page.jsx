@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { Button } from "/components/ui/button";
 import { gallery } from "/sections";
 import Card from "/components/Card";
+
 import { useRouter } from "next/navigation";
 
 function Page() {

@@ -67,6 +67,17 @@ export const navLinks = [
 export const gallery = [
 
   {
+    image: "/images/gallery/sports1.jpeg",
+    images: [
+      "/images/gallery/sports1.jpeg",
+      "/images/gallery/sports2.jpeg",
+    ],
+    route: "https://www.instagram.com/p/DhXynh4E2KW/?lqvp=NDhoeWh1b203Nmhq",
+    date: "25th December 2026",
+    location:
+      "Big smiles, bigger spirit! 🏆✨ Our Karma Jyoti students lit up Amber Ground with back-to-back action in table tennis, volleyball, and football.Organised by Karma Jyoti, IIT (ISM) under CSM.",
+  },
+  {
     image: "/images/gallery/Orphanage.jpeg",
     route: "/",
     date: "15th August 2026",
